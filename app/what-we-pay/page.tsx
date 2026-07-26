@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { WHATSAPP_RATE_URL } from "../links";
 
 export const metadata: Metadata = {
   title: "Barrel - Make complex payments easily",
@@ -78,7 +79,7 @@ export default function WhatWePayPage() {
           <a href="#who">Who it&apos;s for</a>
           <a href="#process">How it works</a>
         </nav>
-        <a className="wwp-rate" href="mailto:hello@barrel.money">Get a Rate</a>
+        <a className="wwp-rate" href={WHATSAPP_RATE_URL}>Get a Rate</a>
       </header>
 
       <section className="wwp-hero">
@@ -90,7 +91,7 @@ export default function WhatWePayPage() {
         <h1>The payment<br />your app can&apos;t make.</h1>
         <p className="wwp-lede">Send us the invoice, fee, or deposit. Fund it in naira or USDT. Barrel pays the approved destination directly and sends proof.</p>
         <div className="wwp-actions">
-          <a href="mailto:hello@barrel.money">Get a Rate <span>↗</span></a>
+          <a href={WHATSAPP_RATE_URL}>Get a Rate <span>↗</span></a>
           <a href="#payments">Explore payments <span>↓</span></a>
         </div>
       </section>
@@ -125,7 +126,7 @@ export default function WhatWePayPage() {
               <p className="wwp-kicker">{item.eyebrow}</p>
               <h3>{item.title}</h3>
               <p>{item.copy}</p>
-              <a href="mailto:hello@barrel.money">Send yours <span>↗</span></a>
+              <a href={WHATSAPP_RATE_URL}>Send yours <span>↗</span></a>
             </div>
           </article>
         ))}
@@ -256,7 +257,7 @@ export default function WhatWePayPage() {
       <section className="wwp-closing">
         <p>WHAT&apos;S STUCK?</p>
         <h2>Send it.</h2>
-        <a href="mailto:hello@barrel.money">Get a Rate <span>↗</span></a>
+        <a href={WHATSAPP_RATE_URL}>Get a Rate <span>↗</span></a>
       </section>
 
       <footer className="wwp-footer">
