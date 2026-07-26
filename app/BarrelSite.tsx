@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ParticleWorld } from "./ParticleWorld";
+import { WHATSAPP_RATE_URL } from "./links";
 
 const paymentVerbs = ["PAY", "SETTLE", "FUND", "SEND"];
 const settlementAmounts = [2180, 4260, 6840, 8240];
@@ -192,7 +193,7 @@ export function BarrelSite() {
           </div>
         </nav>
         <div className="header-actions">
-          <a className="button button-dark small" href="#start">Get a Rate</a>
+          <a className="button button-dark small" href={WHATSAPP_RATE_URL}>Get a Rate</a>
           <button className="menu-toggle" aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)}>
             {mobileOpen ? "Close" : "Menu"}
           </button>
@@ -202,7 +203,7 @@ export function BarrelSite() {
             <a href="/what-we-pay" onClick={() => setMobileOpen(false)}>What we pay <Arrow /></a>
             <a href="#who-its-for" onClick={() => setMobileOpen(false)}>Who it&apos;s for <Arrow /></a>
             <a href="#how-it-works" onClick={() => setMobileOpen(false)}>How it works <Arrow /></a>
-            <a href="#start" onClick={() => setMobileOpen(false)}>Get a Rate <Arrow /></a>
+            <a href={WHATSAPP_RATE_URL} onClick={() => setMobileOpen(false)}>Get a Rate <Arrow /></a>
           </nav>
         )}
       </header>
@@ -241,7 +242,7 @@ export function BarrelSite() {
         </div>
         <p className="hero-copy hero-layer">Send us that payment you can&apos;t make yourself. Fund it in naira or USDT; we pay the approved destination on your behalf and send proof.</p>
         <div className="button-row hero-layer">
-          <a className="button button-dark" href="#start">Get a rate</a>
+          <a className="button button-dark" href={WHATSAPP_RATE_URL}>Get a rate</a>
           <a className="button button-light" href="/what-we-pay">See what we pay</a>
         </div>
         <div className="trust-row hero-layer" aria-label="Trusted by">
@@ -428,7 +429,7 @@ export function BarrelSite() {
           <p className="eyebrow">BUILT FOR BUSINESSES AND INDIVIDUALS</p>
           <h2>The payments a transfer app can&apos;t make.</h2>
           <p>When the money has to reach a business or institution directly, in one hop, against its own reference. Not a person who then has to pay it over.</p>
-          <a className="button button-green" href="#start">Get a rate</a>
+          <a className="button button-green" href={WHATSAPP_RATE_URL}>Get a rate</a>
           <small className="cta-note">Don&apos;t see yours? Ask us, we&apos;ll tell you quickly, either way.</small>
         </div>
         <div className="use-case-cards">
@@ -496,7 +497,7 @@ export function BarrelSite() {
       <section className="final-cta" id="start">
         <h2>WHAT&apos;S STUCK?<br />SEND IT.</h2>
         <div className="button-row">
-          <a className="button button-dark" href="mailto:hello@barrel.money">Get a Rate</a>
+          <a className="button button-dark" href={WHATSAPP_RATE_URL}>Get a Rate</a>
           <a className="button button-light" href="/what-we-pay">See what we pay</a>
         </div>
       </section>
@@ -507,7 +508,7 @@ export function BarrelSite() {
           <a href="/what-we-pay">What we pay</a>
           <a href="#who-its-for">Who it&apos;s for</a>
           <a href="#how-it-works">How it works</a>
-          <a href="#start">Get a Rate</a>
+          <a href={WHATSAPP_RATE_URL}>Get a Rate</a>
         </nav>
         <p className="footer-legal">Barrel Technologies operates through a Canadian money services business registered with FINTRAC using MSB registration C10001493. Figures cited reflect industry data on cross-border payments and are provided for context. Barrel is a service for moving foreign currency; it is not a bank.</p>
         <div className="footer-bottom"><span>© 2026 Barrel Technology Ltd</span><span>Make complex payments easily</span></div>
