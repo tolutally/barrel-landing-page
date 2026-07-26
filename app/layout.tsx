@@ -13,23 +13,29 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Barrel — Global money infrastructure",
-  description: "Global accounts, payments, and programmable money for modern businesses.",
+  title: "Barrel - Make complex payments easily",
+  description: "Barrel is the ultimate foreign payments concierge, making it easy to pay suppliers, manufacturers, schools, and hospital bills abroad. Fund in whatever you hold, we pay directly.",
   metadataBase: new URL("https://barrel.money"),
+  manifest: "/barrel-favicon1/site.webmanifest",
   openGraph: {
-    title: "Barrel — Money beyond borders",
-    description: "Global money infrastructure for modern businesses.",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Barrel — Money beyond borders" }],
+    title: "Barrel - Make complex payments easily",
+    description: "Barrel is the ultimate foreign payments concierge, making it easy to pay suppliers, manufacturers, schools, and hospital bills abroad. Fund in whatever you hold, we pay directly.",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Barrel - Make complex payments easily" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Barrel — Money beyond borders",
-    description: "Global money infrastructure for modern businesses.",
+    title: "Barrel - Make complex payments easily",
+    description: "Barrel is the ultimate foreign payments concierge, making it easy to pay suppliers, manufacturers, schools, and hospital bills abroad. Fund in whatever you hold, we pay directly.",
     images: ["/og.png"],
   },
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: [
+      { url: "/barrel-favicon1/favicon.ico" },
+      { url: "/barrel-favicon1/favicon.svg", type: "image/svg+xml" },
+      { url: "/barrel-favicon1/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+    ],
+    shortcut: "/barrel-favicon1/favicon.ico",
+    apple: "/barrel-favicon1/apple-touch-icon.png",
   },
 };
 
