@@ -2,21 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Barrel - Make complex payments easily",
-  description: "Barrel is the ultimate foreign payments concierge, making it easy to pay suppliers, manufacturers, schools, and hospital bills abroad. Fund in whatever you hold, we pay directly.",
-  metadataBase: new URL("https://barrel.money"),
+  metadataBase: new URL("https://www.gobarrel.co"),
   manifest: "/barrel-favicon1/site.webmanifest",
-  openGraph: {
-    title: "Barrel - Make complex payments easily",
-    description: "Barrel is the ultimate foreign payments concierge, making it easy to pay suppliers, manufacturers, schools, and hospital bills abroad. Fund in whatever you hold, we pay directly.",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Barrel - Make complex payments easily" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Barrel - Make complex payments easily",
-    description: "Barrel is the ultimate foreign payments concierge, making it easy to pay suppliers, manufacturers, schools, and hospital bills abroad. Fund in whatever you hold, we pay directly.",
-    images: ["/og.png"],
-  },
   icons: {
     icon: [
       { url: "/barrel-favicon1/favicon.ico" },

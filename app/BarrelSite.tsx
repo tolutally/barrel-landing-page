@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { ParticleWorld } from "./ParticleWorld";
 import { WHATSAPP_RATE_URL } from "./links";
 
-const paymentVerbs = ["PAY", "SETTLE", "FUND", "SEND"];
+const paymentVerbs = ["PAY", "SETTLE", "COLLECT"];
 const settlementAmounts = [2180, 4260, 6840, 8240];
 const fundingCurrencies = [
   { symbol: "₦", code: "ngn" },
@@ -36,6 +37,65 @@ const transferDestinations = [
   "Guangzhou electronics supplier",
   "Your consultant in the US",
 ];
+const paymentCorridors = [
+  { from: "Canada", to: "Nigeria", code: "C$ → ₦" },
+  { from: "United Kingdom", to: "Nigeria", code: "£ → ₦" },
+  { from: "United States", to: "Ghana", code: "$ → GH₵" },
+  { from: "Canada", to: "China", code: "C$ → ¥" },
+  { from: "Nigeria", to: "United Kingdom", code: "₦ → £" },
+  { from: "Europe", to: "Nigeria", code: "€ → ₦" },
+  { from: "United States", to: "Canada", code: "$ → C$" },
+  { from: "Canada", to: "Kenya", code: "C$ → KSh" },
+];
+
+const businessPaymentCases = {
+  pay: [
+    {
+      title: "Supplier and import payments",
+      description: "Pay your manufacturer directly, in their currency, against the bill with no delay.",
+      illustration: "/business-pay-import.jpg",
+      illustrationAlt: "A business owner paying an overseas manufacturer",
+      proofLabel: "MANUFACTURER PAID · PROOF READY",
+    },
+    {
+      title: "Local supplier and vendor payments",
+      description: "Settle a supplier or vendor at home or abroad, straight to their account, with no extra costs and on record.",
+      illustration: "/business-pay-vendor.jpg",
+      illustrationAlt: "A business owner settling a vendor invoice directly",
+      proofLabel: "VENDOR SETTLED · ON RECORD",
+    },
+    {
+      title: "Contractor and vendor invoices",
+      description: "Pay the vendor your business works with in whatever currency they want or you hold, with no conversion hassle.",
+      illustration: "/business-pay-contractor.jpg",
+      illustrationAlt: "A client paying a contractor working on a laptop",
+      proofLabel: "CONTRACTOR PAID · PROOF READY",
+    },
+  ],
+  receive: [
+    {
+      title: "A client abroad who owes you",
+      description: "Send them a Barrel bill; we collect it in any currency and settle to you in any currency, with proof.",
+      illustration: "/business-receive-abroad.jpg",
+      illustrationAlt: "An overseas client paying a business across borders",
+      proofLabel: "CLIENT PAYMENT · COLLECTED",
+    },
+    {
+      title: "A payment that wouldn't complete",
+      description: "A customer tried to pay from overseas and couldn't because they don't have your local currency. Send it to us; we finish it.",
+      illustration: "/business-receive-stuck.jpg",
+      illustrationAlt: "A payment concierge untangling a stuck overseas payment",
+      proofLabel: "STUCK PAYMENT · COMPLETED",
+    },
+    {
+      title: "A local customer who couldn't pay",
+      description: "The payment failed at their end or they don't have the channel your bank specifies. We complete it and settle to you.",
+      illustration: "/business-receive-local.jpg",
+      illustrationAlt: "A payment concierge helping a local customer complete a payment",
+      proofLabel: "LOCAL PAYMENT · COMPLETED",
+    },
+  ],
+};
 
 function Arrow() {
   return <span aria-hidden="true">↗</span>;
@@ -50,6 +110,8 @@ export function BarrelSite() {
   const [heroCursorCard, setHeroCursorCard] = useState(0);
   const [heroCardBehind, setHeroCardBehind] = useState(false);
   const [animatedAmount, setAnimatedAmount] = useState(settlementAmounts[0]);
+  const [activePayCase, setActivePayCase] = useState(0);
+  const [activeReceiveCase, setActiveReceiveCase] = useState(0);
   const heroCardRef = useRef<HTMLDivElement>(null);
   const verbSectionRef = useRef<HTMLElement>(null);
   const currentAmountRef = useRef(settlementAmounts[0]);
@@ -82,7 +144,6 @@ export function BarrelSite() {
     const target = settlementAmounts[motionStep % settlementAmounts.length];
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       currentAmountRef.current = target;
-      setAnimatedAmount(target);
       return;
     }
     const start = currentAmountRef.current;
@@ -187,30 +248,30 @@ export function BarrelSite() {
         </a>
         <nav className="desktop-nav" aria-label="Primary navigation">
           <div className="nav-cluster">
-            <a href="/what-we-pay">What we pay</a>
+            <Link href="/what-we-settle">What we pay</Link>
             <a href="#who-its-for">Who it&apos;s for</a>
             <a href="#how-it-works">How it works</a>
           </div>
         </nav>
         <div className="header-actions">
-          <a className="button button-dark small" href={WHATSAPP_RATE_URL}>Get a Rate</a>
+          <a className="button button-dark small" href={WHATSAPP_RATE_URL}>Get Started</a>
           <button className="menu-toggle" aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)}>
             {mobileOpen ? "Close" : "Menu"}
           </button>
         </div>
         {mobileOpen && (
           <nav className="mobile-nav">
-            <a href="/what-we-pay" onClick={() => setMobileOpen(false)}>What we pay <Arrow /></a>
+            <Link href="/what-we-settle" onClick={() => setMobileOpen(false)}>What we pay <Arrow /></Link>
             <a href="#who-its-for" onClick={() => setMobileOpen(false)}>Who it&apos;s for <Arrow /></a>
             <a href="#how-it-works" onClick={() => setMobileOpen(false)}>How it works <Arrow /></a>
-            <a href={WHATSAPP_RATE_URL} onClick={() => setMobileOpen(false)}>Get a Rate <Arrow /></a>
+            <a href={WHATSAPP_RATE_URL} onClick={() => setMobileOpen(false)}>Get Started <Arrow /></a>
           </nav>
         )}
       </header>
 
       <section className="hero" onPointerMove={moveHeroCard} onPointerLeave={resetHeroCard}>
-        <p className="eyebrow hero-layer">FX CONCIERGE OF RECORD</p>
-        <h1 className="hero-layer">MAKE COMPLEX<br />PAYMENTS EASILY</h1>
+        <p className="eyebrow hero-layer">BUSINESS PAYMENTS, DONE FOR YOU</p>
+        <h1 className="hero-layer">STUCK PAYMENTS<br />SETTLED EASILY</h1>
         <div className={`hero-cursor-card cursor-card-${heroCursorCard} ${heroCardBehind ? "is-behind" : ""}`} ref={heroCardRef} aria-hidden="true">
           <div className={`hero-cursor-panel ${heroCursorCard === 0 ? "is-active" : ""}`}>
             <video muted autoPlay loop playsInline poster="https://cdn.prod.website-files.com/65035c417fe69396bd8c0d5c/651d563fd7edb352cdd3a26f_Card-01-poster-00001.jpg">
@@ -240,10 +301,10 @@ export function BarrelSite() {
             </div>
           </div>
         </div>
-        <p className="hero-copy hero-layer">Send us that payment you can&apos;t make yourself. Fund it in naira or USDT; we pay the approved destination on your behalf and send proof.</p>
+        <p className="hero-copy hero-layer">The one your bank won&apos;t make and your app can&apos;t finish - local or cross-border, sent or collected. Settled straight to the destination, with proof it landed.</p>
         <div className="button-row hero-layer">
-          <a className="button button-dark" href={WHATSAPP_RATE_URL}>Get a rate</a>
-          <a className="button button-light" href="/what-we-pay">See what we pay</a>
+          <a className="button button-dark" href={WHATSAPP_RATE_URL}>GET STARTED</a>
+          <Link className="button button-light" href="/what-we-settle">See what we SETTLE</Link>
         </div>
         <div className="trust-row hero-layer" aria-label="Trusted by">
           <div className="msb-badge">
@@ -259,7 +320,7 @@ export function BarrelSite() {
 
       <section className="statement verb-scroll" id="platform" ref={verbSectionRef}>
         <div className="verb-sticky">
-          <p className="eyebrow">THE BARREL NETWORK</p>
+          <p className="eyebrow">THE BARREL WAY</p>
           <h2>A NEW WAY TO</h2>
           <div className="verb-stage" aria-live="polite">
             {paymentVerbs.map((verb, index) => (
@@ -284,33 +345,54 @@ export function BarrelSite() {
       <section className="account-story">
         <div className="feature-grid story-feature-grid">
           <article className="feature-card dark">
-            <span>01 — Direct</span>
-            <h3>Straight to the destination, not a middleman.</h3>
-            <p>Pay the school, supplier, or hospital in one hop, with proof it landed.</p>
+            <span>01-DIRECT</span>
+            <h3>Goes straight to who you&apos;re paying.</h3>
+            <p>No middleman or app in between. It reaches the supplier, the vendor, the business you&apos;re actually paying - and you get proof they got it, without converting twice or moving money around.</p>
           </article>
           <article className="feature-card green">
-            <span>02 — Accessible</span>
-            <h3>Built for the payments banks skip.</h3>
-            <p>The invoices and fees too small, too foreign, or too awkward for a trade desk, handled by a real person.</p>
+            <span>02-UNSTUCK</span>
+            <h3>For the payments that won&apos;t go through.</h3>
+            <p>Too small, too far, too slow for a bank to bother with. The ones that bounce, or sit for days. We get them there - properly, and on record.</p>
           </article>
           <article className="feature-card cream">
-            <span>03 — Flexible</span>
-            <h3>Fund it however you hold value.</h3>
-            <p>Naira or USDT, settled to the destination behind the scenes. No wallet, nothing held.</p>
+            <span>03-FLEXIBLE</span>
+            <h3>Pay with what you&apos;ve got.</h3>
+            <p>Whatever you&apos;re holding, we take it as-is and settle the rest behind the scenes. No wallet, nothing sitting with us - just delivery to the destination, with proof.</p>
           </article>
         </div>
         <div className="settlement-divider" aria-hidden="true">
           <span />
         </div>
         <div className="account-copy">
-          <p className="eyebrow">DIRECT SETTLEMENT</p>
-          <h2>Straight to<br />the recipient.</h2>
-          <p>No account, no middleman, no waiting on someone in between. We pay the school, supplier, or hospital directly and send you proof it landed.</p>
-          <a href="/what-we-pay">See what we pay <Arrow /></a>
+          <p className="eyebrow">PROOF, NOT A STATUS BAR</p>
+          <h2>You&apos;ll see it<br />land directly</h2>
+          <p>Every payment comes back with proof the destination received it - a real record you can keep, or forward to the supplier you paid. Not a &quot;sent&quot; screen.</p>
+          <a href={WHATSAPP_RATE_URL}>Get started <Arrow /></a>
         </div>
         <div className="settlement-orbit" aria-label="Animated settlement options">
-          <div className="settlement-photo">
-            <img src="/barrel-how-it-works.jpg" alt="A Barrel customer preparing a payment on her laptop" />
+          <div className="settlement-evidence-stack" role="img" aria-label="Three overlapping paper records showing a completed supplier payment">
+            <article className="evidence-paper evidence-instruction" aria-hidden="true">
+              <div className="evidence-paper-head"><b>barrel.</b><span>PAYMENT INSTRUCTION</span></div>
+              <small>REFERENCE</small><strong>BRL-206-00142</strong>
+              <div className="evidence-lines"><i /><i /><i /></div>
+              <p>Supplier invoice<br /><b>INV-0000</b></p>
+              <footer><span>FUNDED</span><b>13 AUG 2026</b></footer>
+            </article>
+            <article className="evidence-paper evidence-receipt" aria-hidden="true">
+              <div className="evidence-paper-head"><b>DESTINATION</b><span>RECEIPT</span></div>
+              <small>RECEIVED BY</small><strong>EXAMPLE TRADING CO.</strong>
+              <div className="evidence-amount"><span>$4,650.00</span><small>USD</small></div>
+              <div className="evidence-stamp">RECEIVED</div>
+              <footer><span>ACCOUNT</span><b>•••• 0000</b></footer>
+            </article>
+            <article className="evidence-paper evidence-proof" aria-hidden="true">
+              <div className="evidence-paper-head"><b>barrel.</b><span>PROOF OF SETTLEMENT</span></div>
+              <div className="evidence-status"><i>✓</i><span>PAYMENT SETTLED</span></div>
+              <small>AMOUNT RECEIVED</small>
+              <div className="evidence-amount"><span>$4,650.00</span><small>USD</small></div>
+              <dl><div><dt>PAID TO</dt><dd>Example Trading Co.</dd></div><div><dt>DATE</dt><dd>14 Aug 2026</dd></div></dl>
+              <footer><span>DIRECT TO DESTINATION</span><b>PROOF READY</b></footer>
+            </article>
           </div>
           <div className="orbit-line" aria-hidden="true" />
           <div className={`settlement-mini currency-mini currency-${fundingCurrencies[motionStep % fundingCurrencies.length].code}`}>
@@ -356,13 +438,32 @@ export function BarrelSite() {
         <div className="transfer-copy">
           <div className="funding-audience" aria-label="Available for">
             <span>For Businesses</span>
-            <span>For Individuals</span>
+            <span>For Freelancers</span>
           </div>
-          <p className="eyebrow">CONVENIENT FUNDING</p>
-          <h2>Skip the conversion tax.</h2>
-          <p>Whichever you hold, USDT or Naira, it can be funded as-is. No P2P sale, no round-trip, no hidden spread. What we quote is what you fund.</p>
+          <p className="eyebrow">FUND IT YOUR WAY</p>
+          <h2>Skip the conversion costs.</h2>
+          <p>Whatever you&apos;re holding, fund it as-is. No selling it off first, no round-trip, no hidden spread stacked on top. What we quote is what you fund - one number, agreed before anything moves.</p>
         </div>
       </section>
+
+      <div className="corridor-strip" aria-label="Payment corridors we cover">
+        <div className="corridor-label"><span /> CORRIDORS WE COVER</div>
+        <div className="corridor-window">
+          <div className="corridor-track">
+            {[0, 1].map((copy) => (
+              <div className="corridor-set" aria-hidden={copy === 1} key={copy}>
+                {paymentCorridors.map((corridor) => (
+                  <div className="corridor-item" key={`${copy}-${corridor.from}-${corridor.to}`}>
+                    <span>{corridor.from}</span>
+                    <b>{corridor.code}</b>
+                    <span>{corridor.to}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
 
       <section className="payments" id="how-it-works">
         <div className="payment-collage" aria-hidden="true">
@@ -405,70 +506,82 @@ export function BarrelSite() {
         <div className="section-copy">
           <p className="eyebrow">HOW IT WORKS</p>
           <h2>Three steps,<br />no setup needed.</h2>
-          <p className="steps-intro">Send it, fund it, done. No wallet to fund, every payment on record.</p>
+          <p className="steps-intro">Send it, fund it, done. No account, no wallet, every payment on record.</p>
           <ol className="payment-steps">
             <li>
-              <strong><span>01</span> Share the bill</strong>
+              <strong><span>01</span> Send it over</strong>
               <p>The invoice or fee, over WhatsApp. We quote one all-in rate.</p>
             </li>
             <li>
-              <strong><span>02</span> Fund the payment</strong>
-              <p>Naira or USDT, whichever you hold. No wallet, no balance.</p>
+              <strong><span>02</span> Fund it</strong>
+              <p>Whatever you&apos;re holding, fund it as-is. No wallet, no balance.</p>
             </li>
             <li>
               <strong><span>03</span> We pay and send proof</strong>
-              <p>Straight to the school, supplier, or hospital. Proof when it lands.</p>
+              <p>Straight to the supplier or vendor. Proof the moment it lands.</p>
             </li>
           </ol>
         </div>
       </section>
 
-      <section className="developer" id="who-its-for">
-        <span className="section-anchor" id="what-we-pay" aria-hidden="true" />
-        <div className="developer-copy">
-          <p className="eyebrow">BUILT FOR BUSINESSES AND INDIVIDUALS</p>
-          <h2>The payments a transfer app can&apos;t make.</h2>
-          <p>When the money has to reach a business or institution directly, in one hop, against its own reference. Not a person who then has to pay it over.</p>
-          <a className="button button-green" href={WHATSAPP_RATE_URL}>Get a rate</a>
-          <small className="cta-note">Don&apos;t see yours? Ask us, we&apos;ll tell you quickly, either way.</small>
+      <section className="business-cases" id="who-its-for" aria-labelledby="business-cases-title">
+        <span className="section-anchor" id="what-we-settle" aria-hidden="true" />
+        <div className="business-cases-heading">
+          <p className="eyebrow">BUILT FOR GLOBAL BUSINESSES</p>
+          <h2 id="business-cases-title">The payments that<br />have to get through.</h2>
+          <p>Whether you&apos;re paying or getting paid, the money reaches the right place - directly, with proof.</p>
         </div>
-        <div className="use-case-cards">
-          <article className="use-card use-card-orange" tabIndex={0}>
-            <div className="use-card-inner">
-              <div className="use-card-face use-card-front"><span>01</span><strong>Supplier and import payments</strong></div>
-              <div className="use-card-face use-card-back"><p>Pay your manufacturer directly, in their currency, against the invoice.</p></div>
-            </div>
-          </article>
-          <article className="use-card use-card-lime" tabIndex={0}>
-            <div className="use-card-inner">
-              <div className="use-card-face use-card-front"><span>02</span><strong>Overseas contractor and vendor invoices</strong></div>
-              <div className="use-card-face use-card-back"><p>Pay the foreign vendor your business works with, straight to their account.</p></div>
-            </div>
-          </article>
-          <article className="use-card use-card-blue" tabIndex={0}>
-            <div className="use-card-inner">
-              <div className="use-card-face use-card-front"><span>03</span><strong>School fees abroad</strong></div>
-              <div className="use-card-face use-card-back"><p>Pay the university directly, in your child&apos;s name, in one payment.</p></div>
-            </div>
-          </article>
-          <article className="use-card use-card-lilac" tabIndex={0}>
-            <div className="use-card-inner">
-              <div className="use-card-face use-card-front"><span>04</span><strong>Medical treatment abroad</strong></div>
-              <div className="use-card-face use-card-back"><p>Settle the hospital deposit directly, against its reference.</p></div>
-            </div>
-          </article>
+
+        <div className="business-case-grid">
+          {([
+            { key: "pay" as const, label: "PAY", active: activePayCase, setActive: setActivePayCase },
+            { key: "receive" as const, label: "RECEIVE", active: activeReceiveCase, setActive: setActiveReceiveCase },
+          ]).map((group) => {
+            const cases = businessPaymentCases[group.key];
+            const selected = cases[group.active];
+            return (
+              <article className={`business-case-card business-case-${group.key}`} key={group.key}>
+                <div className="business-card-topline">
+                  <span>{group.label}</span>
+                  <small><span className="mobile-tap-hint">TAP A PAYMENT TYPE · </span>0{group.active + 1} / 03</small>
+                </div>
+                <div className="business-tabs" role="tablist" aria-label={`${group.label} payment cases`}>
+                  {cases.map((item, index) => (
+                    <button
+                      className={index === group.active ? "is-active" : ""}
+                      type="button"
+                      role="tab"
+                      aria-selected={index === group.active}
+                      aria-controls={`${group.key}-case-panel`}
+                      onClick={() => group.setActive(index)}
+                      key={item.title}
+                    >
+                      <span>0{index + 1}</span>{item.title}
+                    </button>
+                  ))}
+                </div>
+                <div className="business-case-panel" id={`${group.key}-case-panel`} role="tabpanel">
+                <div className="business-illustration" key={`${group.key}-${group.active}`}>
+                  <img src={selected.illustration} alt={selected.illustrationAlt} />
+                  <div className="proof-pill"><span>✓</span> {selected.proofLabel}</div>
+                </div>
+                <p className="business-case-description" aria-live="polite">{selected.description}</p>
+                </div>
+              </article>
+            );
+          })}
         </div>
-        <div className="trust-grid">
-          <div><b>Registered &amp; regulated</b><p>Built to meet international compliance standards.</p></div>
-          <div><b>KYB & AML protection</b><p>Verification and screening at every layer.</p></div>
-          <div><b>Privacy by design</b><p>Secure infrastructure and resilient controls.</p></div>
+
+        <div className="business-cases-cta">
+          <a className="button button-green" href={WHATSAPP_RATE_URL}>Get started</a>
+          <p>Don&apos;t see yours? Send it anyway - we&apos;ll tell you fast, either way.</p>
         </div>
       </section>
 
       <section className="security">
         <div className="lock" aria-hidden="true"><span /></div>
-        <h2>SECURITY<br />IS EVERYTHING</h2>
-        <p>Barrel holds no wallet and no balance. Every payment is screened both ways and settled through a registered entity. The safest balance is the one that was never held.</p>
+        <h2>WE NEVER HOLD <br />YOUR MONEY</h2>
+        <p>Barrel holds no wallet and no balance. Your money moves through and out - there&apos;s nothing sitting with us to freeze, lose, or breach.</p>
         <div className="security-panel">
           <video
             className="security-video"
@@ -487,8 +600,8 @@ export function BarrelSite() {
             <source src="https://due-js-webflow.vercel.app/videos/finger-print.webm" type="video/webm" />
           </video>
           <div className="security-cards">
-            <article><b>Nothing held</b><p>No wallet, no balance, nothing to breach.</p></article>
-            <article><b>Screened both ways</b><p>Payer and destination verified before money moves.</p></article>
+            <article><b>Privacy by design</b><p>Secure infrastructure and resilient controls.</p></article>
+            <article><b>KYB & AML protection</b><p>Verification and screening at every layer.</p></article>
             <article><b>Registered and traceable</b><p>Through a FINTRAC-registered MSB, on record end to end.</p></article>
           </div>
         </div>
@@ -497,21 +610,24 @@ export function BarrelSite() {
       <section className="final-cta" id="start">
         <h2>WHAT&apos;S STUCK?<br />SEND IT.</h2>
         <div className="button-row">
-          <a className="button button-dark" href={WHATSAPP_RATE_URL}>Get a Rate</a>
-          <a className="button button-light" href="/what-we-pay">See what we pay</a>
+          <a className="button button-dark" href={WHATSAPP_RATE_URL}>Get Started</a>
+          <Link className="button button-light" href="/what-we-settle">See what we settle</Link>
         </div>
       </section>
 
-      <footer id="resources">
-        <div className="footer-brand">barrel<span>●</span></div>
-        <nav className="footer-nav" aria-label="Footer navigation">
-          <a href="/what-we-pay">What we pay</a>
-          <a href="#who-its-for">Who it&apos;s for</a>
-          <a href="#how-it-works">How it works</a>
-          <a href={WHATSAPP_RATE_URL}>Get a Rate</a>
-        </nav>
-        <p className="footer-legal">Barrel Technologies operates through a Canadian money services business registered with FINTRAC using MSB registration C10001493. Figures cited reflect industry data on cross-border payments and are provided for context. Barrel is a service for moving foreign currency; it is not a bank.</p>
-        <div className="footer-bottom"><span>© 2026 Barrel Technology Ltd</span><span>Make complex payments easily</span></div>
+      <footer className="wwp-footer" id="resources">
+        <div className="wwp-footer-top">
+          <Link className="footer-brand wwp-footer-brand" href="/">barrel<span>●</span></Link>
+          <nav aria-label="Footer navigation">
+            <Link href="/what-we-settle">What we pay</Link>
+            <a href="#who-its-for">Who it&apos;s for</a>
+            <a href="#how-it-works">How it works</a>
+            <a href={WHATSAPP_RATE_URL}>Get Started</a>
+          </nav>
+        </div>
+        <p>We settle payments others can&apos;t.</p>
+        <small>Barrel Technologies operates through a Canadian money services business registered with FINTRAC using MSB registration C10001493. Figures cited reflect industry data on cross-border payments and are provided for context. Barrel is a service for moving foreign currency; it is not a bank.</small>
+        <div><span>© 2026 Barrel Technology Ltd</span><a href="#">Back to top ↑</a></div>
       </footer>
     </main>
   );

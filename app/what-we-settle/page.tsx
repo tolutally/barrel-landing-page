@@ -1,54 +1,72 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { WHATSAPP_RATE_URL } from "../links";
+import SettleHeader from "./SettleHeader";
 
 export const metadata: Metadata = {
-  title: "Barrel - Make complex payments easily",
+  title: "Barrel - We settle payments others can't.",
   description: "Barrel is the ultimate foreign payments concierge, making it easy to pay suppliers, manufacturers, schools, and hospital bills abroad. Fund in whatever you hold, we pay directly.",
 };
 
-const productVideos = [
+type SettlementReason = {
+  group?: "PAY" | "RECEIVE";
+  eyebrow: string;
+  title: string;
+  copy: string;
+  src?: string;
+  webm?: string;
+  poster?: string;
+  image?: string;
+  imageAlt?: string;
+};
+
+const settlementReasons: SettlementReason[] = [
   {
+    group: "PAY",
     eyebrow: "SUPPLIERS & IMPORTS",
-    title: "Pay the factory, against the invoice.",
-    copy: "Send the proforma or invoice. We settle your manufacturer directly, in the currency they requested, with a reference they can reconcile.",
+    title: "Pay the factory, against the bill.",
+    copy: "Send the proforma or invoice. We settle your manufacturer directly, in the currency they asked for, with a reference they can match to their books.",
     src: "https://cdn.prod.website-files.com/65035c417fe69396bd8c0d5c%2F682f76dd283b2493293372cf_03%20-%20Pay%20Out%20Globally%201080x1080-transcode.mp4",
   },
   {
+    group: "RECEIVE",
+    eyebrow: "A CLIENT ABROAD WHO OWES YOU",
+    title: "Get paid, without chasing.",
+    copy: "Send your client a Barrel bill. We collect it and settle the money to you, with proof it came through.",
+    src: "https://cdn.prod.website-files.com/65035c417fe69396bd8c0d5c%2F682f791854fd0c83a828c1e4_06%20-%20Payout%20Links%201080x1080-transcode.mp4",
+  },
+  {
+    group: "PAY",
     eyebrow: "VENDORS & CONTRACTORS",
-    title: "Settle the business account in one hop.",
-    copy: "Pay the overseas agency, contractor, or vendor straight to the account on their invoice—without routing money through another person.",
+    title: "Settle the account in one go.",
+    copy: "Pay the overseas agency, contractor, or vendor straight to the account on their invoice - without routing money through another person.",
     src: "https://cdn.prod.website-files.com/65035c417fe69396bd8c0d5c%2F682f8f0bb0c3cccf69db7ae9_04%20-%20Virtual%20accounts%201080x1080-transcode.mp4",
     webm: "https://cdn.prod.website-files.com/65035c417fe69396bd8c0d5c%2F682f8f0bb0c3cccf69db7ae9_04%20-%20Virtual%20accounts%201080x1080-transcode.webm",
     poster: "https://cdn.prod.website-files.com/65035c417fe69396bd8c0d5c%2F682f8f0bb0c3cccf69db7ae9_04%20-%20Virtual%20accounts%201080x1080-poster-00001.jpg",
   },
   {
-    eyebrow: "SCHOOL FEES",
-    title: "Put the student reference on the payment.",
-    copy: "We pay the university directly, in your child’s name, through the destination and currency the school accepts.",
-    src: "https://cdn.prod.website-files.com/65035c417fe69396bd8c0d5c%2F682f791854fd0c83a828c1e4_06%20-%20Payout%20Links%201080x1080-transcode.mp4",
-  },
-  {
-    eyebrow: "MEDICAL PAYMENTS",
-    title: "Settle the hospital before the appointment.",
-    copy: "Send the treatment invoice or deposit request. We pay the institution against its reference and send proof when it lands.",
+    group: "RECEIVE",
+    eyebrow: "A PAYMENT THAT WOULDN'T COMPLETE",
+    title: "Finish the one that failed.",
+    copy: "A customer tried to pay and couldn't. Send it to us and we complete it, then settle to you.",
     src: "https://cdn.prod.website-files.com/65035c417fe69396bd8c0d5c%2F68355ebed510e5a3ac74f70b_05%20-%20Bulk%20Payouts%201080x1080_V2-transcode.mp4",
   },
 ];
 
 const useCases = [
-  ["Importers", "Factories, wholesalers, and suppliers paid in the currency and account shown on the invoice."],
-  ["Growing businesses", "Overseas vendors, software partners, agencies, and contractors settled with a documented trail."],
-  ["Parents & students", "Tuition and school fees paid to the institution with the correct student reference."],
-  ["Patients & families", "Hospital deposits and treatment invoices paid directly when time and accuracy matter."],
-  ["The unusual payment", "Workspace fees, registrations, subscriptions, and foreign obligations ordinary transfer apps cannot finish."],
+  ["Not a wallet", "We don't hold your money or run a balance for you. Each payment you send is funded for that payment only - it moves through and straight out to the destination. There's nothing sitting with us to freeze, lose, or breach."],
+  ["Not a bank", "We don't take deposits, offer accounts, or lend. Barrel settles a specific payment you ask us to make, sends proof, and that's the end of it. For anything a bank does, you still use your bank - we just handle the payment it won't."],
+  ["Not a middleman", "Your money never goes to a person who then passes it on. It goes to the account on the invoice - the supplier, the vendor, the business itself - so there's no extra hop where a payment can stall, go missing, or land somewhere it shouldn't."],
+  ["Not everywhere - yet", "Some routes we don't serve, and some we're still building. Rather than take a payment we can't finish, we'll tell you straight before you fund a thing. Send yours and we'll say yes or no, fast."],
 ];
 
-const benefits = [
-  ["01", "One all-in rate", "Know the complete funding amount before money moves."],
-  ["02", "Fiat or Crypto", "Fund the specific payment with whichever you already hold — Naira, USD, Bitcoin, or USDT."],
-  ["03", "No middleman", "The approved business or institution receives the payment directly."],
-  ["04", "A human operator", "A real person stays with the instruction from quote to settlement."],
-  ["05", "Proof when it lands", "Every completed payment ends with a confirmation you can keep."],
+const platformComparison = [
+  ["Open an account", "Send us the payment"],
+  ["Fund and hold money in a wallet", "Fund the payment, your money not tied down"],
+  ["Pick the rails yourself", "We find the route"],
+  ["Watch a status screen", "We keep you posted"],
+  ["Chase it when it fails", "We finish it"],
+  ["Reconcile it yourself", "Proof, sent to you"],
 ];
 
 const heatPoints = [
@@ -72,15 +90,7 @@ const mapLocations = [
 export default function WhatWePayPage() {
   return (
     <main className="wwp-page">
-      <header className="wwp-header">
-        <a className="wwp-brand" href="/">barrel<span>.</span></a>
-        <nav>
-          <a href="#payments">What we pay</a>
-          <a href="#who">Who it&apos;s for</a>
-          <a href="#process">How it works</a>
-        </nav>
-        <a className="wwp-rate" href={WHATSAPP_RATE_URL}>Get a Rate</a>
-      </header>
+      <SettleHeader />
 
       <section className="wwp-hero">
         <video muted autoPlay loop playsInline aria-hidden="true">
@@ -88,10 +98,10 @@ export default function WhatWePayPage() {
         </video>
         <div className="wwp-hero-grid" aria-hidden="true" />
         <p className="wwp-kicker">WHAT WE PAY</p>
-        <h1>The payment<br />your app can&apos;t make.</h1>
-        <p className="wwp-lede">Send us the invoice, fee, or deposit. Fund it in naira or USDT. Barrel pays the approved destination directly and sends proof.</p>
+        <h1>Too slow, too small, too far.</h1>
+        <p className="wwp-lede">The payments that stall or bounce - the ones your bank won&apos;t take, sending or receiving. Send yours over; we settle it, straight to the destination, with proof.</p>
         <div className="wwp-actions">
-          <a href={WHATSAPP_RATE_URL}>Get a Rate <span>↗</span></a>
+          <a href={WHATSAPP_RATE_URL}>Get Started <span>↗</span></a>
           <a href="#payments">Explore payments <span>↓</span></a>
         </div>
       </section>
@@ -99,7 +109,7 @@ export default function WhatWePayPage() {
       <section className="wwp-intro">
         <p className="wwp-kicker">DIRECT TO DESTINATION</p>
         <h2>Obligations first.<br />Transfers second.</h2>
-        <p>A transfer app is finished when money reaches a person. Barrel is finished when the named school, hospital, supplier, or vendor has been paid against its own reference.</p>
+        <p>A transfer app is finished when money reaches a person. Barrel is finished when the supplier, the vendor, the business you&apos;re paying has actually got it - or when the money you&apos;re owed has reached you.</p>
         <div className="wwp-intro-currencies" aria-label="Currencies supported by the Barrel network">
           <div className="wwp-currency-card card-usdt"><small>TETHER</small><strong>₮</strong><span>USDT</span></div>
           <div className="wwp-currency-card card-gbp"><small>POUND</small><strong>£</strong><span>GBP</span></div>
@@ -111,18 +121,23 @@ export default function WhatWePayPage() {
       <section className="wwp-products" id="payments">
         <div className="wwp-products-heading">
           <p className="wwp-kicker">THE PAYMENTS WE HANDLE</p>
-          <h2>Four common reasons<br />to call Barrel.</h2>
+          <h2>Four reasons<br />to call Barrel.</h2>
         </div>
-        {productVideos.map((item, index) => (
-          <article className={`wwp-product ${index % 2 ? "is-reverse" : ""}`} key={item.title}>
+        {settlementReasons.map((item, index) => (
+          <article className={`wwp-product reason-${index + 1} ${index % 2 ? "is-reverse" : ""}`} key={item.title}>
             <div className="wwp-product-media">
-              <video muted autoPlay loop playsInline poster={item.poster}>
-                {item.webm && <source src={item.webm} type="video/webm" />}
-                <source src={item.src} type="video/mp4" />
-              </video>
+              {item.image ? (
+                <img src={item.image} alt={item.imageAlt ?? ""} />
+              ) : (
+                <video muted autoPlay loop playsInline poster={item.poster}>
+                  {item.webm && <source src={item.webm} type="video/webm" />}
+                  {item.src && <source src={item.src} type="video/mp4" />}
+                </video>
+              )}
               <span>0{index + 1}</span>
             </div>
             <div className="wwp-product-copy">
+              {item.group && <p className="wwp-product-group">— {item.group} —</p>}
               <p className="wwp-kicker">{item.eyebrow}</p>
               <h3>{item.title}</h3>
               <p>{item.copy}</p>
@@ -134,8 +149,8 @@ export default function WhatWePayPage() {
 
       <section className="wwp-cases" id="who">
         <div className="wwp-cases-heading">
-          <p className="wwp-kicker">BUILT FOR BUSINESSES AND INDIVIDUALS</p>
-          <h2>Different obligations.<br />One direct route.</h2>
+          <p className="wwp-kicker">WHAT BARREL ISN&apos;T</p>
+          <h2>We do one thing.<br />Here&apos;s what we don&apos;t.</h2>
         </div>
         <div className="wwp-case-list">
           {useCases.map(([title, copy], index) => (
@@ -147,16 +162,22 @@ export default function WhatWePayPage() {
         </div>
       </section>
 
-      <section className="wwp-benefits" id="process">
-        <p className="wwp-kicker">WHY BARREL</p>
-        <h2>Complex payment.<br />Simple instruction.</h2>
-        <div className="wwp-benefit-grid">
-          {benefits.map(([number, title, copy], index) => (
-            <article className={`benefit-${index + 1}`} key={title}>
-              <span>{number}</span>
-              <h3>{title}</h3>
-              <p>{copy}</p>
-            </article>
+      <section className="wwp-comparison" id="process">
+        <div className="wwp-comparison-heading">
+          <p className="wwp-kicker">WHY BARREL, NOT A PLATFORM</p>
+          <h2>One instruction in.<br />One settled payment out.</h2>
+          <p>Every other option gives you the tools. Barrel does the work and hands you proof it&apos;s done.</p>
+        </div>
+        <div className="wwp-comparison-table">
+          <div className="wwp-comparison-row wwp-comparison-header">
+            <span>OTHER PLATFORMS</span>
+            <span>THE BARREL WAY</span>
+          </div>
+          {platformComparison.map(([platform, barrel], index) => (
+            <div className="wwp-comparison-row" key={platform}>
+              <div><small>0{index + 1}</small><span>{platform}</span></div>
+              <div><i>✓</i><strong>{barrel}</strong></div>
+            </div>
           ))}
         </div>
       </section>
@@ -240,12 +261,15 @@ export default function WhatWePayPage() {
 
       <section className="wwp-faq">
         <p className="wwp-kicker">FAQ</p>
-        <h2>Before you send it.</h2>
+        <h2>Before you start.</h2>
         {[
-          ["What can Barrel pay?", "Supplier and import invoices, overseas vendors and contractors, school fees, medical treatment costs, and other approved payments that must reach a business or institution directly."],
-          ["How do I start?", "Send the bill or invoice over WhatsApp or email. We check the destination and details, then quote one all-in funding amount."],
-          ["Can I fund with USDT?", "Yes. USDT is an inbound way to fund one specific payment. Barrel does not provide a wallet or hold a persistent balance."],
-          ["What happens after payment?", "We send confirmation once the approved destination receives the funds, giving you a record of the completed settlement."],
+          ["What can Barrel settle?", "Supplier and import invoices, overseas and local vendors and contractors, and money owed to you by clients or customers. We also handle school fees, medical costs, and other one-off payments that have to reach a business or institution directly."],
+          ["How do I start?", "Send the bill or invoice over WhatsApp or email. We check the destination and the details, then quote one all-in number before anything moves."],
+          ["Can I fund with USDT?", "Yes. USDT is one way to fund a specific payment - it comes in, it goes straight out to the destination. Barrel doesn't give you a wallet or hold a balance."],
+          ["What happens after payment?", "Once the destination receives the funds, we send you proof - a record of the completed settlement you can keep, or forward to whoever you paid."],
+          ["Can you help me get paid, not just pay?", "Yes. If a client or customer owes you and the payment won't come through, send us the details and we'll collect it and settle the money to you, with proof."],
+          ["Do you serve my corridor?", "Some routes we serve, some we don't yet. Send yours and we'll tell you straight - yes or no - before you fund anything."],
+          ["Are you a bank?", "No. We don't take deposits, hold balances, or offer accounts. Barrel settles specific payments you ask us to make. Your money moves through and out - nothing sits with us."],
         ].map(([q, a], index) => (
           <details key={q} open={index === 0}>
             <summary>{q}<span>+</span></summary>
@@ -257,15 +281,17 @@ export default function WhatWePayPage() {
       <section className="wwp-closing">
         <p>WHAT&apos;S STUCK?</p>
         <h2>Send it.</h2>
-        <a href={WHATSAPP_RATE_URL}>Get a Rate <span>↗</span></a>
+        <a href={WHATSAPP_RATE_URL}>Get Started <span>↗</span></a>
       </section>
 
       <footer className="wwp-footer">
-        <a className="footer-brand wwp-footer-brand" href="/">barrel<span>●</span></a>
-        <p>Make complex payments easily.</p>
-        <nav><a href="#payments">What we pay</a><a href="#who">Who it&apos;s for</a><a href="#process">How it works</a></nav>
+        <div className="wwp-footer-top">
+          <Link className="footer-brand wwp-footer-brand" href="/">barrel<span>●</span></Link>
+          <nav><a href="#payments">What we pay</a><a href="#who">Who it&apos;s for</a><a href="#process">How it works</a></nav>
+        </div>
+        <p>We settle payments others can&apos;t.</p>
         <small>Barrel Technologies operates through a Canadian money services business registered with FINTRAC using MSB registration C10001493. Barrel is not a bank.</small>
-        <div><span>© 2026 Barrel Technology Ltd</span><a href="/">Back home ↑</a></div>
+        <div><span>© 2026 Barrel Technology Ltd</span><Link href="/">Back home ↑</Link></div>
       </footer>
     </main>
   );
