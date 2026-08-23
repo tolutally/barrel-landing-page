@@ -105,6 +105,8 @@ export function BarrelSite() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeVerb, setActiveVerb] = useState(0);
+  const [mobileVerbStep, setMobileVerbStep] = useState(0);
+  const [isMobileVerb, setIsMobileVerb] = useState(false);
   const [motionStep, setMotionStep] = useState(0);
   const [activeFlowCard, setActiveFlowCard] = useState(0);
   const [heroCursorCard, setHeroCursorCard] = useState(0);
@@ -169,8 +171,12 @@ export function BarrelSite() {
       const bounds = section.getBoundingClientRect();
       const scrollableDistance = Math.max(1, bounds.height - window.innerHeight);
       const progress = Math.max(0, Math.min(0.999, -bounds.top / scrollableDistance));
+      const mobile = window.matchMedia("(max-width: 820px)").matches;
       const nextVerb = Math.min(paymentVerbs.length - 1, Math.floor(progress * paymentVerbs.length));
+      const nextMobileStep = Math.min(3, Math.floor(progress * 4));
+      setIsMobileVerb((current) => current === mobile ? current : mobile);
       setActiveVerb((current) => current === nextVerb ? current : nextVerb);
+      setMobileVerbStep((current) => current === nextMobileStep ? current : nextMobileStep);
     };
     const onScroll = () => {
       cancelAnimationFrame(frame);
@@ -270,8 +276,13 @@ export function BarrelSite() {
       </header>
 
       <section className="hero" onPointerMove={moveHeroCard} onPointerLeave={resetHeroCard}>
-        <p className="eyebrow hero-layer">BUSINESS PAYMENTS, DONE FOR YOU</p>
-        <h1 className="hero-layer">STUCK PAYMENTS<br />SETTLED EASILY</h1>
+        <p className="eyebrow hero-layer hero-spin-eyebrow">BUSINESS PAYMENTS, DONE FOR YOU</p>
+        <h1 className="hero-layer hero-spin-heading" aria-label="Stuck payments settled easily">
+          <span className="hero-spin-word">STUCK</span>{" "}
+          <span className="hero-spin-word">PAYMENTS</span><br />
+          <span className="hero-spin-word">SETTLED</span>{" "}
+          <span className="hero-spin-word">EASILY</span>
+        </h1>
         <div className={`hero-cursor-card cursor-card-${heroCursorCard} ${heroCardBehind ? "is-behind" : ""}`} ref={heroCardRef} aria-hidden="true">
           <div className={`hero-cursor-panel ${heroCursorCard === 0 ? "is-active" : ""}`}>
             <video muted autoPlay loop playsInline poster="https://cdn.prod.website-files.com/65035c417fe69396bd8c0d5c/651d563fd7edb352cdd3a26f_Card-01-poster-00001.jpg">
@@ -301,7 +312,7 @@ export function BarrelSite() {
             </div>
           </div>
         </div>
-        <p className="hero-copy hero-layer">The one your bank won&apos;t make and your app can&apos;t finish - local or cross-border, sent or collected. Settled straight to the destination, with proof it landed.</p>
+        <p className="hero-copy hero-layer hero-spin-copy">The one your bank won&apos;t make and your app can&apos;t finish - local or cross-border, sent or collected. Settled straight to the destination, with proof it landed.</p>
         <div className="button-row hero-layer">
           <a className="button button-dark" href={WHATSAPP_RATE_URL}>GET STARTED</a>
           <Link className="button button-light" href="/what-we-settle">See what we SETTLE</Link>
@@ -324,13 +335,26 @@ export function BarrelSite() {
           <h2>A NEW WAY TO</h2>
           <div className="verb-stage" aria-live="polite">
             {paymentVerbs.map((verb, index) => (
-              <span className={activeVerb === index ? "is-active" : ""} key={verb} aria-hidden={activeVerb !== index}>
+              <span
+                className={`${activeVerb === index ? "is-active" : ""} ${mobileVerbStep >= index ? "is-stacked" : ""}`}
+                key={verb}
+                aria-hidden={isMobileVerb ? mobileVerbStep < index : activeVerb !== index}
+              >
                 {verb}
               </span>
             ))}
+            <span
+              className={`mobile-directly-word ${mobileVerbStep >= 3 ? "is-stacked" : ""}`}
+              aria-hidden={!isMobileVerb || mobileVerbStep < 3}
+            >
+              DIRECTLY
+            </span>
           </div>
           <div className="verb-progress" aria-hidden="true">
-            {paymentVerbs.map((verb, index) => <i className={activeVerb === index ? "is-active" : ""} key={verb} />)}
+            {paymentVerbs.map((verb, index) => (
+              <i className={`${activeVerb === index ? "is-active" : ""} ${mobileVerbStep === index ? "is-mobile-active" : ""}`} key={verb} />
+            ))}
+            <i className={`mobile-directly-progress ${mobileVerbStep === 3 ? "is-mobile-active" : ""}`} />
           </div>
           <div className="floating-token token-euro">€</div>
           <div className="floating-token token-pound">£</div>

@@ -5,7 +5,7 @@ import SettleHeader from "./SettleHeader";
 
 export const metadata: Metadata = {
   title: "Barrel - We settle payments others can't.",
-  description: "Barrel is the ultimate foreign payments concierge, making it easy to pay suppliers, manufacturers, schools, and hospital bills abroad. Fund in whatever you hold, we pay directly.",
+  description: "Payments too slow, too small, or headed somewhere uncommon - sending or receiving. Barrel settles the ones that stall or bounce, straight to the destination, with proof.",
 };
 
 type SettlementReason = {
